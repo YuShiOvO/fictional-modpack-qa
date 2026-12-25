@@ -1,6 +1,7 @@
 # 私有原始证据：永不提交（日志、截图、存档、整合包文件等）
 _raw/
 private/
+.workbuddy/
 *.jar
 *.log
 
