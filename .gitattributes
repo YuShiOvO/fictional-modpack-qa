@@ -1,0 +1,3 @@
+# 统一文本换行，避免 Windows/Linux 协作时产生无意义 diff
+* text=auto eol=lf
+*.bat text eol=crlf
