@@ -4,10 +4,10 @@
 
 ## 本次环境是否改动
 
-- 日期：2026-12-25（开始时间：2026-12-25）
+- 日期：2026-12-25（开始时间：2026-12-25 16:29:08）
 - 是否改过启动器/模组/配置：否 
 - 测试世界名：QA-SP-01
-- 启动器名称/版本（如有看到）：PLC2/虚饰作品v1.6 Minecraft 1.20.1 Java 21 Forge
+- 启动器名称/版本：PCL2/Java 21.0.3 (Microsoft) / Windows 11 amd64 / Forge 47.4.23 / MC 1.20.1
 
 ## INST-01 现有实例冷启动进入主菜单
 
@@ -28,17 +28,33 @@
 - 是否看到世界列表中有 QA-SP-01：有
 - 是否产生 crash-report：无
 
+## INST-03：通过/失败/阻塞
+- 重启到主菜单约 53 秒；世界列表 QA-SP-01：可见；提示：无
+- 重进后 Esc 可开/关：是；可移动：是；异常：无
+- 保存并退出到标题界面：正常
+- crash-report：无
+- 日志：_raw\2026-12-25\inst03-latest.log 已另存：是
+
+
+## 日志核验记录
+
+- 运行时：Java 21.0.3 (Microsoft)，Windows 11 amd64，Forge 47.4.23，MC 1.20.1
+- 模组数三个来源：mods 根目录 334 个 jar（另有「可选mod」子文件夹 2 个 jar，加载列表中未见）；日志 Puzzles Lib 列出 Loading 354 mods；主菜单显示 355 个模组已加载。口径不同，并列记录。
+- crash-report：实例下没有 crash-reports 目录，本次未生成崩溃报告。
+- 退出时日志异常：16:39:43 ModernUI 输出 WARN 堆栈（IllegalStateException: Handler ... sending message to a Handler on a dead thread，经 FancyMenu/FastQuit）；随后存档保存成功、正常退出、无 crash-report。属非致命观察项，不影响 INST-01/02 通过；待 INST-03 观察是否复现。
+
+
 ## 证据清单（原始材料仅本地保存，不进公开仓库）
 
-- [ ] 本次运行结束后的 `latest.log` 已另存（位置自己记：________），或作为附件发给教练
-- [ ] 若存在 `crash-reports/`，已记下文件名/另行保存
-- [ ] 如需截图：已避开或打码用户名、系统路径、账号信息（不强制截游戏画面）
+- [√] 本次运行结束后的 `latest.log` 已另存_raw\2026-12-25\inst01-02-latest.log
+- [√] 若存在 `crash-reports/`，已记下文件名/另行保存
+- [√] 如需截图：已避开或打码用户名、系统路径、账号信息（不强制截游戏画面）
 
 ## 回传格式（可直接粘贴回复）
 
 ```text
-INST-01：通过/失败/阻塞；到主菜单约 124 秒；异常：无
-INST-02：通过/失败/阻塞；创建到进入约 44 秒；异常：无
+INST-01：通过；到主菜单约 124 秒；异常：无
+INST-02：通过；创建到进入约 44 秒；异常：无
 crash-report：无
-日志：已附 latest.log / 暂无（原因）
+日志：已附 latest.log
 ```
