@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 报告版本 | v0.1（草稿，整理中：已完成「观察项汇总」章节，其余章节待补） |
+| 报告版本 | v0.2（草稿，整理中：已完成「观察项汇总」章节，次数按归档日志全量复核；其余章节待补） |
 | 测试对象 | 《虚饰作品》（Fictional）v1.6，Minecraft Java 版 1.20.1，Forge 47.4.23 |
 | 执行环境 | Windows 11 家庭版 26H2，Java 21.0.3 (Microsoft)，PCL2 2.13.1.1，RTX 4060 Laptop |
 | 用例执行 | 27/27 通过（0 失败、0 阻塞） |
@@ -23,11 +23,11 @@
 
 | 编号 | 类别 | 现象与实测 | 出现范围 | 结论（不判缺陷的原因） |
 |---|---|---|---|---|
-| OBS-01 | 日志警告 | `Can't keep up! Running …ms or … ticks behind`：共 **10 次**，2024–5350 ms / 40–107 ticks；最大一次 5350 ms/107 ticks（进世界后约 22 秒）；PERF-02 游玩 5 分钟内 0 次 | INST-03、QUEST-01、INTER-01、PERF-01、COMPAT-02、SAVE-01、SAVE-02、SAVE-03 | 集中在区块/世界加载期的一次性警告；玩家未感到卡顿、无假死、无崩溃；保留为性能线索（低配或机械盘可关注） |
-| OBS-02 | 日志警告 | IMBlocker `IM state inconsistent! state=true, im=false`：QUEST-01 会话 **20 次**（21:52:31–22:03:28）；INTER-06 启动阶段 1 次；COMPAT-01 会话 1 次（12:50:30 启动阶段） | QUEST-01、INTER-06、COMPAT-01 | COMPAT-01 实测中文输入法在游戏内被正常拦截、聊天/JEI 输入正常、关闭背包后自动切回英文、切换中英文后移动正常；警告属状态检测噪音 |
-| OBS-03 | 日志警告 | ModernUI `dead thread` WARN（退出阶段）；统计到 PERF-02 时 **5 次退出中 4 次**出现；INTER-06 该次未出现 | INST-03、QUEST-01、PERF-02 等 | 仅出现于退出/关停阶段；退出与存档均正常，非稳定复现 |
-| OBS-04 | 日志警告 | ModernFix `BufferBuilders leaked` 1 次（PERF-02 退出时）；oculus 触发 `MixinTaintDetector` 提示（oculus 修改了类） | INST-03、PERF-02 等 | 仅日志输出，未观察到渲染或退出异常；Mixin 注入提示属模组兼容噪音 |
-| OBS-05 | 日志警告 | AllTheLeaks `A mod called revive instead of reviveCaps`：3 次（13:30:51 重生瞬间） | SAVE-02 | 仅警告；重生、背包与经验保留均正常 |
+| OBS-01 | 日志警告 | `Can't keep up! Running …ms or … ticks behind`：归档日志全量 **19 次**（用例逐次记录 10 次），2024–5350 ms / 40–107 ticks；最大一次 5350 ms/107 ticks（进世界后约 22 秒）；PERF-02 游玩 5 分钟内 0 次 | INST-03、QUEST-01、INTER-01、PERF-01、COMPAT-02、SAVE-01、SAVE-02、SAVE-03 | 集中在区块/世界加载期的一次性警告；玩家未感到卡顿、无假死、无崩溃；保留为性能线索（低配或机械盘可关注） |
+| OBS-02 | 日志警告 | IMBlocker `IM state inconsistent! state=true, im=false`：归档日志全量 **101 次**，分散在各次启动/切换阶段；单会话最高 42 次，QUEST-01 该轮 20 次（21:52:31–22:03:28）；COMPAT-01 该轮仅 1 次（12:50:30 启动阶段） | QUEST-01、INTER-06、COMPAT-01 等 | COMPAT-01 实测中文输入法在游戏内被正常拦截、聊天/JEI 输入正常、关闭背包后自动切回英文、切换中英文后移动正常；警告属状态检测噪音 |
+| OBS-03 | 日志警告 | ModernUI `dead thread` WARN（退出阶段）：归档日志全量 **36 次**，19 个会话中 14 个出现；调用链 `FastQuit 保存等待 → FancyMenu resetGuiScale → ModernUI UIManager.resize → 向已结束的 Handler 线程发消息` | INST-03、QUEST-01、PERF-02 等 | 仅出现于退出/关停阶段，此时存档已「成功保存」；退出正常，非稳定复现 |
+| OBS-04 | 日志警告 | ModernFix `BufferBuilders leaked` 1 次（PERF-02 退出时）；oculus 触发 `MixinTaintDetector` 提示（oculus 修改了类）；归档日志累计约 519 次（集中在启动 Mixin 阶段） | INST-03、PERF-02 等 | 仅日志输出，未观察到渲染或退出异常；Mixin 注入提示属模组兼容噪音 |
+| OBS-05 | 日志警告 | AllTheLeaks `A mod called revive instead of reviveCaps, redirecting...`：归档日志全量 **30 次**，集中在死亡后约 2 秒的复活瞬间（每次死亡约 3 条：BOSS 战被杀 18 次、被僵尸/指令杀死等 12 次） | SAVE-02、BOSS 02 等死亡/重生路径 | 仅警告；重生、背包与经验保留均正常；AllTheLeaks 已将其重定向，日志未指认具体调用模组 |
 | OBS-06 | 读数差异 | F3 帧率读数与限制显示不一致：PERF-01 两次 182 fps（T: inf，HUD 19）vs 30 fps（T: 30，HUD 8）；PERF-02 静止 200–400、走动 118–527、结束 212/194（T: inf）；30 fps 未复现；设置口径：回传「最大帧率 500、垂直同步开」，而 COMPAT-02 截图为「无限制/关」、`options.txt` 为 `maxFps:260`（界面「无限制」）、`enableVsync:false` | PERF-01、PERF-02、COMPAT-02 | 各次进图与游玩均无卡顿、操作正常，帧率只作基线记录、不作门槛；T:30 原因未定位（可能临时限帧/失焦/节能）；设置口径以 `options.txt` 现状记录 |
 | OBS-07 | 读数差异 | F3 内存上限显示不一致：多数 10144 MB（2896/2670/3543 已用），SAVE-02 有一次 9728 MB；未改启动器内存设置 | PERF-01、PERF-02、SAVE-02 | 实际堆上限以 F3 与启动器 10.4 GB 对照确认为 10144 MB；单次 9728 未定位，未影响运行 |
 | OBS-08 | 提示体验 | 自动备份完成提示为英文且不显眼：聊天栏 `Backup finished in 0m, 7s, 268ms`；玩家未留意到（不属功能缺失） | SAVE-03 | 功能正常（日志、`backups.json`、还原演练均通过）；仅本地化/可感知性观察 |
@@ -37,7 +37,7 @@
 | OBS-12 | 保护未复现 | 「禁止放置附魔书」拦截未观察到：附魔书可正常丢出、可放入物品展示框、对地面右键无变化；无崩溃 | INTER-04 | 未出现渲染崩溃或数据异常，保护可能作用于其他路径；按观察记录，后续若出现附魔书相关崩溃再回归 |
 | OBS-13 | 文档差异 | 章节名写法不一致：游戏内「旧日的残响」vs 更新日志「旧日的回响」 | QUEST-05 | 以游戏内为准，章节可正常打开与推进；仅记录文档差异 |
 | OBS-14 | 提示来源不明 | 聊天栏黄字提示「[伊甸银行]：将在 8 秒后开始清理世界！」：日志未检索到对应记录；事后无异常、无卡顿、无数据问题 | PERF-02 | 可能为某模组客户端提示或定时任务预告；未造成影响 |
-| OBS-15 | 日志噪音 | ERROR 数量大：单次启动约 797 条（INST-01 那次）；INTER-01 那次 1365 条；抽查均为已知非致命模组噪音（illageandspillage 属性、Mixin 配置 minVersion、进度 JSON 解析等） | INST-01、INTER-01 等 | 未影响启动、运行与存档；ERROR 条数不能直接当缺陷，由 `scripts/analyze_log.py` 聚合归类 |
+| OBS-15 | 日志噪音 | ERROR 数量大：每次会话 717–1370 条（未进世界会话 717、常规进世界 1365–1370；一次长时间多死亡会话 2750）；主要来源：`illageandspillage:bone has no attributes` 852、`AttributeFix` 未知属性 `myosotis:magic_power` 403、战利品表/进度/Tag 解析失败、EMF 模型创建超限、Curios 槽位类型等 | INST-01、INTER-01 等 | 均为启动数据加载阶段的模组间数据引用问题，对应条目被忽略后继续；未影响启动、运行与存档；ERROR 条数不能直接当缺陷 |
 | OBS-16 | 口径说明 | 模组数三种口径：mods 根目录 334 个 jar（另有「可选mod」2 个未加载）/ 日志 Puzzles Lib `Loading 354 mods` / 主菜单「355 个模组已加载」 | 环境基线、INST-01 | 统计口径不同，不是缺陷；报告并列记录 |
 
 > 注：出现次数与数值来自各用例实测记录（ `latest.log` 为本地私有，未入库）；后续用 `scripts/analyze_log.py` 复核汇总。
